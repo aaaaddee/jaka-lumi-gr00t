@@ -1,0 +1,50 @@
+# 中文注释说明：
+# 1. 本 action 给业务入口层提供“运行命名技能”的统一接口。
+# 2. 它面向的是业务网关、Agent、Web，而不是单一硬件驱动。
+# 3. skill_name 可以映射到：
+#    - task_orchestrator 中的命名任务
+#    - 单独的导航技能
+#    - 后续的跟随、巡检、抓取等技能
+
+# 要执行的技能名称。
+string skill_name
+
+# 技能的主要目标名。
+# 例如：
+# - 工位A
+# - station_demo
+# - 充电桩
+string target_name
+
+# 附加参数列表。
+# 第一版先用简单字符串数组，便于快速接入外部系统。
+# 后续如果参数结构明显复杂，再升级为专门的参数消息。
+string[] arguments
+
+# 是否仅做 dry-run 校验。
+bool dry_run
+
+# 本次请求的超时时间，单位秒。
+# 小于等于 0 表示由服务端决定默认值。
+float32 timeout_sec
+---
+# 是否执行成功。
+bool success
+
+# 服务端为本次请求分配的 request_id。
+string request_id
+
+# 最终真正执行的入口名。
+# 例如：
+# - /jaka_lumi_task_orchestrator/run_task
+# - /jaka_lumi_agv/move_to_marker
+string executed_entrypoint
+
+# 结果说明。
+string message
+
+# 如果失败，记录失败阶段。
+string failed_stage
+---
+# 统一的业务反馈状态。
+jaka_lumi_app_interfaces/SkillExecutionState state

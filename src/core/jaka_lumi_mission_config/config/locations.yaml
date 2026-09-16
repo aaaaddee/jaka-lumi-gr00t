@@ -1,0 +1,11 @@
+# 中文注释说明：
+# 1. 业务位置名到底层 marker 的静态映射。
+# 2. 当前先给出最小样例，后续可逐步替换为现场真实配置。
+
+locations:
+  - name: "待机点"
+    marker: "home"
+  - name: "充电桩"
+    marker: "充电桩"
+  - name: "工位A"
+    marker: "dyp"

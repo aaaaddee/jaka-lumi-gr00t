@@ -1,0 +1,15 @@
+# 中文注释说明：
+# 1. 触发一次 OWL 目标检测请求。
+# 2. 返回检测到的所有目标（含 2D 框 + 3D 世界坐标）。
+
+# --- Request ---
+string[] target_tags         # 要检测的目标标签列表
+float32 confidence           # 置信度阈值 (0~1, 默认 0.2)
+float32 iou_threshold        # IOU 阈值 (0~1, 默认 0.8)
+
+---
+
+# --- Response ---
+bool success
+string message
+jaka_lumi_perception_interfaces/DetectionResult[] results

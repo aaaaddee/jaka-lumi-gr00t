@@ -1,0 +1,225 @@
+# ============================================================
+# JAKA Lumi 6DOF 机械臂 — GR00T N1.7 VLA 训练配置
+# ============================================================
+# 适用于抓取放置摞方块任务
+# 数据集格式: LeRobot v2 (RLDS)
+# ============================================================
+
+# ----------------------------------------------------------
+# 机器人配置
+# ----------------------------------------------------------
+robot:
+  name: jaka_lumi_arm_6dof
+  action_type: relative_eef_delta # 控制类型: relative_eef_delta / joint_delta / skill
+  action_dim: 7                   # [dx, dy, dz, droll, dpitch, dyaw, gripper]
+
+  joint_names:
+    - l_a1                        # 腰部旋转
+    - l_a2                        # 肩部
+    - l_a3                        # 肘部
+    - l_a4                        # 腕部旋转
+    - l_a5                        # 腕部俯仰
+    - l_a6                        # 腕部旋转
+
+  # 关节物理限位 (rad)
+  joint_limits:
+    lower: [-6.2831, -2.1816, -2.2689, -6.2831, -2.0943, -6.2831]
+    upper: [6.2831, 2.1816, 2.2689, 6.2831, 2.0943, 6.2831]
+
+  # 归一化范围 (训练时使用)
+  action_norm:
+    min: [-0.02, -0.02, -0.02, -0.087, -0.087, -0.087, 0.0]
+    max: [0.02, 0.02, 0.02, 0.087, 0.087, 0.087, 1.0]
+
+# ----------------------------------------------------------
+# 观测空间配置
+# ----------------------------------------------------------
+observation:
+  cameras:
+    cam_high:
+      topic: /camera/color/image_raw
+      resolution: [480, 640]
+      channels: 3                 # RGB
+      fps: 15
+    depth_high:
+      topic: /camera/depth/image_raw
+      resolution: [400, 640]
+      channels: 1
+      fps: 15
+
+  state:
+    topic: /joint_states
+    joint_names: [l_a1, l_a2, l_a3, l_a4, l_a5, l_a6]
+    dim: 6
+
+  end_effector:
+    enabled: true
+    link_name: link_at
+    tf_frame: link_at
+    tcp_pose_topic: /jaka_lumi/tcp_pose
+
+  gripper:
+    command_topic: /jaka_lumi/gripper/command
+    state_topic: /jaka_lumi/gripper/state
+
+# ----------------------------------------------------------
+# 数据集配置 (LeRobot v2 格式)
+# ----------------------------------------------------------
+dataset:
+  format: lerobot_v2              # LeRobot v2 (RLDS)
+  name: jaka_lumi_vla
+  fps: 30
+  robot_type: jaka_lumi_arm_6dof
+
+  features:
+    observation.state:
+      dtype: float32
+      shape: [13]
+      description: "6 joint positions + TCP xyz/rpy + commanded gripper state"
+
+    observation.images.cam_high:
+      dtype: video
+      shape: [480, 640, 3]
+      description: "RGB image from top-down camera"
+
+    action:
+      dtype: float32
+      shape: [7]
+      description: "Relative EEF delta [xyz,rpy] plus gripper command"
+
+    timestamp:
+      dtype: float64
+      shape: [1]
+      description: "Timestamp in seconds"
+
+# ----------------------------------------------------------
+# 任务定义
+# ----------------------------------------------------------
+tasks:
+  - task_id: 0
+    description: "pick up the red block and place it on the blue block"
+    block_source: red_block
+    block_target: blue_block
+
+  - task_id: 1
+    description: "pick up the green block and stack it on the red block"
+    block_source: green_block
+    block_target: red_block
+
+  - task_id: 2
+    description: "pick up the yellow block and place it next to the blue block"
+    block_source: yellow_block
+    block_target: blue_block
+
+  - task_id: 3
+    description: "pick up the purple block and stack it on the yellow block"
+    block_source: purple_block
+    block_target: yellow_block
+
+  - task_id: 4
+    description: "pick up the blue block and place it on the green block"
+    block_source: blue_block
+    block_target: green_block
+
+# ----------------------------------------------------------
+# GR00T N1.7 训练超参数
+# ----------------------------------------------------------
+training:
+  # 基础配置
+  model: "nvidia/GR00T-N1.7-3B"
+  task: "gr00t_n1.7_policy"
+
+  # 训练超参数
+  batch_size: 2
+  gradient_accumulation_steps: 16
+  learning_rate: 1.0e-4
+  weight_decay: 0.01
+  max_steps: 5000
+  warmup_steps: 100
+
+  # 数据加载
+  num_workers: 8
+  prefetch_factor: 2
+
+  # 检查点
+  save_every_n_steps: 5000
+  eval_every_n_steps: 1000
+  output_dir: "./outputs/jaka_lumi_gr00t"
+
+  # 精度
+  mixed_precision: true            # bf16/fp16 混合精度
+  gradient_checkpointing: true     # 节省显存
+
+  # 评估
+  num_eval_episodes: 10
+  success_threshold: 0.8          # 成功率阈值
+
+# ----------------------------------------------------------
+# 部署配置
+# ----------------------------------------------------------
+deployment:
+  # 仿真部署
+  sim:
+    ros2_bridge: true
+    joint_command_topic: /arm_controller/follow_joint_trajectory
+    rate_hz: 30
+
+  # 真机部署
+  real:
+    ros2_bridge: true
+    action_topic: /jaka_lumi/gr00t/action
+    eef_delta_topic: /jaka_lumi/eef_delta_cmd
+    gripper_command_topic: /jaka_lumi/gripper/command
+    rate_hz: 10
+    safety:
+      max_delta_translation_m: 0.02
+      max_delta_rotation_rad: 0.087
+      command_timeout_sec: 0.5
+      max_joint_velocity: 1.57    # rad/s
+      max_joint_acceleration: 3.0 # rad/s^2
+      workspace_bounds:           # 工作空间限位
+        x: [-0.5, 0.5]
+        y: [-0.5, 0.5]
+        z: [0.5, 1.5]
+
+# ----------------------------------------------------------
+# 数据采集配置
+# ----------------------------------------------------------
+data_collection:
+  fps: 10
+  auto_episodes: 0                # 0=手动控制, N=自动采集N个episodes
+  episode_duration: 10.0          # 每个episode时长(秒)
+  output_dir: "./data"
+  dataset_name: "jaka_lumi_vla"
+
+  # 采集模式
+  mode: "eef_teleoperation"       # eef_teleoperation / scripted / autonomous
+  scripted:
+    # 脚本化轨迹参数 (用于初始数据采集)
+    approach_height: 0.15         # 接近高度 (m)
+    grasp_height: 0.02            # 抓取高度 (m)
+    lift_height: 0.20             # 提升高度 (m)
+    move_speed: 0.02              # 移动速度 (m/step)
+
+# ----------------------------------------------------------
+# 方块环境配置
+# ----------------------------------------------------------
+environment:
+  table:
+    position: [0.0, 0.6, 0.75]
+    size: [1.0, 0.8, 0.05]
+
+  blocks:
+    size: 0.04                    # 方块边长 (m)
+    mass: 0.1                     # 方块质量 (kg)
+    colors:
+      red: [0.8, 0.2, 0.2]
+      green: [0.2, 0.6, 0.2]
+      blue: [0.2, 0.2, 0.8]
+      yellow: [0.9, 0.7, 0.1]
+      purple: [0.6, 0.2, 0.6]
+
+  camera:
+    position: [0.0, 0.6, 1.5]
+    target: [0.0, 0.6, 0.75]
+    fov: 70                       # 视场角 (度)

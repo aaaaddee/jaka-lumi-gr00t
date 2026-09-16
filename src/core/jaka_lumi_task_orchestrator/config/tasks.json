@@ -1,0 +1,135 @@
+{
+  "tasks": {
+    "station_demo": [
+      {
+        "name": "agv_to_station1",
+        "type": "agv_move",
+        "marker": "dyp",
+        "timeout_sec": 180.0
+      },
+      {
+        "name": "body_ready",
+        "type": "body_move",
+        "positions": [0.15, 0.0, 0.0, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "arm_ready",
+        "type": "arm_move",
+        "positions": [0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "body_home",
+        "type": "body_move",
+        "positions": [0.01, -0.2, 0.0, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "arm_home",
+        "type": "arm_move",
+        "positions": [0.0, 1.5708, -1.5708, 0.0, 1.5708, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "agv_to_station2",
+        "type": "agv_move",
+        "marker": "过道",
+        "timeout_sec": 180.0
+      },
+      {
+        "name": "body_ready",
+        "type": "body_move",
+        "positions": [0.15, 0.15, 0.15, 0.15],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "arm_ready",
+        "type": "arm_move",
+        "positions": [0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },      
+      {
+        "name": "body_home",
+        "type": "body_move",
+        "positions": [0.01, -0.2, 0.0, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "arm_home",
+        "type": "arm_move",
+        "positions": [0.0, 1.5708, -1.5708, 0.0, 1.5708, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      
+      {
+        "name": "agv_to_charger",
+        "type": "agv_move",
+        "marker": "充电桩",
+        "timeout_sec": 180.0
+      }
+    ],
+    "moveit_station_demo": [
+      {
+        "name": "agv_to_station",
+        "type": "agv_move",
+        "marker": "dyp",
+        "timeout_sec": 180.0
+      },
+      {
+        "name": "full_ready",
+        "type": "moveit_joint_move",
+        "group": "jaka_lumi_full_robot",
+        "joint_names": ["l_1", "l_2", "l_3", "l_4", "l_a1", "l_a2", "l_a3", "l_a4", "l_a5", "l_a6"],
+        "positions": [0.15, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 0.0],
+        "planning_time_sec": 5.0,
+        "timeout_sec": 90.0
+      },
+      {
+        "name": "full_home",
+        "type": "moveit_joint_move",
+        "group": "jaka_lumi_full_robot",
+        "joint_names": ["l_1", "l_2", "l_3", "l_4", "l_a1", "l_a2", "l_a3", "l_a4", "l_a5", "l_a6"],
+        "positions": [0.01, -0.2, 0.0, 0.0, 0.0, 1.5708, -1.5708, 0.0, 1.5708, 0.0],
+        "planning_time_sec": 5.0,
+        "timeout_sec": 90.0
+      },
+      {
+        "name": "agv_to_charger",
+        "type": "agv_move",
+        "marker": "充电桩",
+        "timeout_sec": 180.0
+      }
+    ],
+    "safe_return": [
+      {
+        "name": "body_home",
+        "type": "body_move",
+        "positions": [0.01, -0.2, 0.0, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "arm_home",
+        "type": "arm_move",
+        "positions": [0.0, 1.5708, -1.5708, 0.0, 1.5708, 0.0],
+        "duration_sec": 5.0,
+        "timeout_sec": 60.0
+      },
+      {
+        "name": "agv_to_station",
+        "type": "agv_move",
+        "marker": "充电桩",
+        "timeout_sec": 180.0
+      }
+    ]
+  }
+}

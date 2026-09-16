@@ -1,0 +1,19 @@
+# 中文注释说明：
+# 1. 本服务用于从业务层统一发起“取消当前任务”。
+# 2. 它是一个业务语义上的取消请求，不限定只能取消某一个具体底层 action。
+
+# 取消原因，供日志记录和上层显示。
+string reason
+
+# 是否要求执行层同时停止运动。
+# true 时，业务网关可以继续向 AGV / 机械臂 / 外轴转发 stop 或 cancel 请求。
+bool stop_motion
+---
+# 是否已被系统接受。
+bool accepted
+
+# 被取消的入口名，例如 jaka_lumi_task_orchestrator / jaka_lumi_business_gateway。
+string canceled_entrypoint
+
+# 结果说明。
+string message

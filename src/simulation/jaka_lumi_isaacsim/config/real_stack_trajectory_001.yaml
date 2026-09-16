@@ -1,0 +1,104 @@
+trajectory_name: captured_20260608_160822
+units: degrees
+action_server: /jaka_lumi_minicobo_arm_controller/follow_joint_trajectory
+joint_names:
+- l_a1
+- l_a2
+- l_a3
+- l_a4
+- l_a5
+- l_a6
+recording:
+  task: stack the red block on the blue block
+  settle_before_start_sec: 1.0
+  settle_after_stop_sec: 1.0
+points:
+  home:
+    joints:
+    - 0.001
+    - 120.001
+    - -120.001
+    - -0.001
+    - -89.999
+    - -0.002
+    duration_sec: 8.0
+    wait_after_sec: 1.0
+  pre_grasp:
+    joints:
+    - -79.563
+    - 96.127
+    - 51.914
+    - 94.665
+    - -93.584
+    - 52.145
+    duration_sec: 10.0
+    wait_after_sec: 1.0
+  grasp:
+    joints:
+    - -83.698
+    - 96.127
+    - 51.912
+    - 93.838
+    - -91.549
+    - 52.145
+    duration_sec: 2.0
+    wait_after_sec: 0.5
+  lift:
+    joints:
+    - -77.895
+    - 96.127
+    - 51.912
+    - 93.839
+    - -91.549
+    - 52.145
+    duration_sec: 5.0
+    wait_after_sec: 1.0
+  pre_place:
+    joints:
+    - -79.129
+    - 43.729
+    - 63.793
+    - 97.624
+    - -95.472
+    - 7.293
+    duration_sec: 10.0
+    wait_after_sec: 1.0
+  place:
+    joints:
+    - -79.129
+    - 43.729
+    - 63.793
+    - 97.624
+    - -95.472
+    - 7.293
+    duration_sec: 2.0
+    wait_after_sec: 0.5
+  retreat:
+    joints:
+    - -0.011
+    - 119.989
+    - -119.991
+    - 0.009
+    - -89.998
+    - 0.005
+    duration_sec: 10.0
+    wait_after_sec: 1.0
+sequence:
+- type: move
+  point: pre_grasp
+- type: move
+  point: grasp
+- type: gripper
+  command: close
+  wait_after_sec: 1.5
+- type: move
+  point: lift
+- type: move
+  point: pre_place
+- type: move
+  point: place
+- type: gripper
+  command: open
+  wait_after_sec: 1.5
+- type: move
+  point: retreat

@@ -1,0 +1,12 @@
+# 中文注释说明：
+# 1. 本文件定义每个规划组使用的逆运动学插件与求解参数。
+# 2. 当规划速度、求解成功率或 IK 行为异常时，应优先检查这里。
+
+jaka_lumi_minicobo_arm:
+  kinematics_solver: kdl_kinematics_plugin/KDLKinematicsPlugin
+  kinematics_solver_search_resolution: 0.005
+  kinematics_solver_timeout: 0.005
+# `jaka_lumi_body` 当前是关节集合而不是标准串联链，不配置 IK 插件。
+# 如果这里保留空字符串，MoveIt 会尝试按空类名加载插件并报错。
+# jaka_lumi_agv:
+#   kinematics_solver: ""

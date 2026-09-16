@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  中文注释说明：
+  1. 本包是 JAKA Lumi 上层业务接口包。
+  2. 它的目标不是替代底层 AGV / 外轴 / 机械臂接口，而是在其上定义统一的业务层边界。
+  3. 后续 business_gateway、state_hub、speech_service、agent_service 等包都应优先依赖本包。
+-->
+<package format="3">
+  <name>jaka_lumi_app_interfaces</name>
+  <version>0.0.1</version>
+  <description>ROS 2 application-layer interfaces for JAKA Lumi business gateway, state hub, and agents.</description>
+  <maintainer email="medhanit@jaka.com">meddy</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <build_depend>rosidl_default_generators</build_depend>
+  <build_depend>builtin_interfaces</build_depend>
+
+  <exec_depend>rosidl_default_runtime</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+
+  <member_of_group>rosidl_interface_packages</member_of_group>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+    <member_of_group>rosidl_interface_packages</member_of_group>
+  </export>
+</package>

@@ -1,0 +1,9 @@
+# 中文注释说明：
+# 1. 该服务用于向 Lumi 本体发送四轴目标位置。
+# 2. 约定第 1 轴单位为 mm，其余 3 个旋转轴单位为 degree。
+
+# joint_1: mm; joint_2, joint_3, joint_4: deg
+
+float64[4] target
+---
+bool success

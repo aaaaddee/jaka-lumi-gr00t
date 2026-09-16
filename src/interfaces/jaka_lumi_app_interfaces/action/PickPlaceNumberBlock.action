@@ -1,0 +1,34 @@
+# 中文注释说明：
+# 1. 面向“数字积木抓取并放置到指定托盘”的业务动作接口。
+# 2. 它描述的是上层意图，不绑定具体感知算法、机械臂 SDK 或旧 demo 的话题名。
+
+# 目标类别，沿用原 demo 的命名，例如 num0、num1、num2。
+string target_class
+
+# 放置托盘策略，沿用原 demo：A 表示橙色盘，B 表示黄色盘，auto 表示自动选空位。
+string tray_id
+
+# 是否只做参数校验，不真正下发硬件动作。
+bool dry_run
+
+# 超时时间，单位秒；小于等于 0 时由服务端使用默认值。
+float32 timeout_sec
+---
+# 是否成功完成。
+bool success
+
+# 原 demo 的最终状态码：
+# COMPLETED / TRAY_FULL / UNREACHABLE / NOT_RECOGNIZED / TIMEOUT / ERROR
+string status_code
+
+# 适合展示给语音、Web 或日志的结果说明。
+string message
+
+# 失败阶段，成功时为空。
+string failed_stage
+---
+# 当前阶段，例如 validate / dispatch / waiting_result / completed。
+string stage
+
+# 阶段状态说明。
+string status

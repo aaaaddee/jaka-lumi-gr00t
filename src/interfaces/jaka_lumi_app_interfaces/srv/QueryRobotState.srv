@@ -1,0 +1,15 @@
+# 中文注释说明：
+# 1. 本服务给外部业务系统提供统一状态查询入口。
+# 2. 它不要求调用方理解底层每个节点的私有话题，而是返回统一状态摘要。
+
+# 是否在响应中包含 warnings 字段内容。
+bool include_warnings
+---
+# 查询是否成功。
+bool success
+
+# 结果说明。
+string message
+
+# 统一的机器人状态摘要。
+jaka_lumi_app_interfaces/RobotStateSummary state

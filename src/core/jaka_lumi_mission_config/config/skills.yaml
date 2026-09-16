@@ -1,0 +1,11 @@
+# 中文注释说明：
+# 1. 业务技能清单与路由方式。
+# 2. 当前只是框架占位，后续由 business_gateway / mission planner 读取和扩展。
+
+skills:
+  - name: "navigate_to"
+    route: "agv_move_to_marker"
+  - name: "run_named_task"
+    route: "task_orchestrator"
+  - name: "safe_return"
+    route: "task_orchestrator"

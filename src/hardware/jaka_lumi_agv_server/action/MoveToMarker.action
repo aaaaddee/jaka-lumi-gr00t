@@ -1,0 +1,7 @@
+string marker_name
+---
+bool success
+string message
+---
+string move_status
+string move_target

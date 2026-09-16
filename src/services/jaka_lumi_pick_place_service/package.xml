@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  中文注释说明：
+  1. 本包承接 LUMI 语音抓取 demo 的“数字积木抓取”业务技能。
+  2. 第一版通过 ROS2 action 对上提供稳定接口，对下兼容原 demo 的 /pick_place_cmd 与 /pick_place_status。
+-->
+<package format="3">
+  <name>jaka_lumi_pick_place_service</name>
+  <version>0.0.1</version>
+  <description>Pick-and-place number block action service for JAKA Lumi.</description>
+  <maintainer email="medhanit@jaka.com">meddy</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclpy</depend>
+  <depend>std_msgs</depend>
+  <depend>jaka_lumi_app_interfaces</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

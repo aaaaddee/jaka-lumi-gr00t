@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!--
+  中文注释说明：
+  1. 本包是 JAKA Lumi 的业务网关入口。
+  2. 业务网关面对的是 Web、CLI、Agent、语音服务等上层系统。
+  3. 它通过统一业务接口解耦上层意图和底层执行节点。
+-->
+<package format="3">
+  <name>jaka_lumi_business_gateway</name>
+  <version>0.0.1</version>
+  <description>ROS 2 business gateway for JAKA Lumi. It exposes application-layer actions and services and routes them to existing execution nodes.</description>
+  <maintainer email="medhanit@jaka.com">meddy</maintainer>
+  <license>TODO: License declaration</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>jaka_lumi_app_interfaces</depend>
+  <depend>jaka_lumi_agv_server</depend>
+  <depend>jaka_lumi_task_orchestrator</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,35 @@
+# 中文注释说明：
+# 1. 本 action 给业务入口层提供“按业务位置名导航”的统一接口。
+# 2. 它的目标是把外部世界看到的位置名，与底层 marker / 地图点位解耦。
+# 3. 后续 business_gateway 可以在内部把位置名解析成 marker，再调用 AGV action。
+
+# 业务位置名，例如：
+# - 工位A
+# - 充电桩
+# - 待机点
+string location_name
+
+# 如果位置名解析失败，是否允许退化为直接把 location_name 当 marker 使用。
+bool allow_fallback_to_marker
+
+# 是否仅做 dry-run 校验。
+bool dry_run
+
+# 导航超时时间，单位秒。
+# 小于等于 0 表示由服务端决定默认值。
+float32 timeout_sec
+---
+# 是否导航成功。
+bool success
+
+# 解析后的业务位置名。
+string resolved_location_name
+
+# 解析后的底层 marker 名。
+string resolved_marker_name
+
+# 结果说明。
+string message
+---
+# 统一的业务反馈状态。
+jaka_lumi_app_interfaces/SkillExecutionState state

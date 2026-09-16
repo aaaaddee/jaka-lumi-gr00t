@@ -1,0 +1,36 @@
+# ROS / colcon generated workspace files
+/build/
+/install/
+/log/
+/Log/
+
+# Local recordings, datasets and external runtime environments
+/demo_data/
+/jaka_data/
+/lib/
+*.bag
+*.db3
+*.mcap
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Local editor / agent settings
+/.vscode/
+/.idea/
+/.agents/
+/.codex
+.DS_Store
+*~
+*.swp
+
+# Local credentials (examples may be committed)
+.env
+.env.*
+!.env.example
+
+# Do not globally ignore *.so: hardware SDK libraries under src/ are dependencies.
